@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Preloader مع شريط نسبة مئوية وصورة كبيرة وهالة حمراء</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #181818;
+    }
+    .preloader-container {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: url('logo.png') center center no-repeat;
+      background-size: 600px 600px; /* تكبير الشعار فقط */
+      position: relative;
+      overflow: hidden;
+    }
+    /* طبقة أحمر مشع حول الشعار */
+    .preloader-container::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle, transparent 60%, #ff0033aa 90%, #ff003388 100%);
+      filter: blur(8px);
+    }
+    .preloader {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 2px #fff);
+      background: rgba(0,0,0,0.2);
+      border-radius: 50%;
+      z-index: 2;
+    }
+    .crack {
+      position: absolute;
+      width: 40px;
+      aspect-ratio: 1;
+      background-color: #fef3fc;
+      clip-path: polygon(
+        50% 0%,
+        61% 35%,
+        98% 35%,
+        68% 57%,
+        79% 91%,
+        50% 70%,
+        21% 91%,
+        32% 57%,
+        2% 35%,
+        39% 35%
+      );
+      animation: rotate 6s infinite;
+    }
+    .crack2 { width: 48px; animation-delay: 1s; }
+    .crack3 { width: 56px; animation-delay: 1.5s; }
+    .crack4 { width: 64px; animation-delay: 2s; }
+    .crack5 { width: 72px; animation-delay: 2.5s; }
+    @keyframes rotate { to { rotate: 360deg; } }
+
+    .progress-bar-container {
+      width: 300px;
+      margin-top: 40px;
+      text-align: center;
+      z-index: 3;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 18px;
+      background: #333;
+      border-radius: 9px;
+      overflow: hidden;
+      box-shadow: 0 0 12px #ff0033aa;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fef3fc 0%, #b73b7a 60%, #ff0033 100%);
+      border-radius: 9px 0 0 9px;
+      transition: width 0.4s;
+      box-shadow: 0 0 20px #ff0033aa;
+    }
+    .progress-text {
+      color: #fff;
+      font-family: sans-serif;
+      margin-top: 8px;
+      font-size: 1.2em;
+      letter-spacing: 1px;
+      text-shadow: 0 0 6px #ff0033;
+    }
+  </style>
+</head>
+<body>
+  <div class="preloader-container">
+    <!-- الهالة الحمراء تظهر تلقائياً عبر ::before -->
+    <div class="preloader">
+      <div class="crack crack1"></div>
+      <div class="crack crack2"></div>
+      <div class="crack crack3"></div>
+      <div class="crack crack4"></div>
+      <div class="crack crack5"></div>
+    </div>
+    <div class="progress-bar-container">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="bar"></div>
+      </div>
+      <div class="progress-text" id="percent">0%</div>
+    </div>
+  </div>
+  <script>
+    // تحريك النسبة المئوية والشريط
+    let percent = 0;
+    const percentText = document.getElementById('percent');
+    const bar = document.getElementById('bar');
+    function animateProgress() {
+      if (percent < 100) {
+        percent += 1;
+        bar.style.width = percent + '%';
+        percentText.textContent = percent + '%';
+        setTimeout(animateProgress, 35);
+      }
+    }
+    animateProgress();
+  </script>
+</body>
+</html>
